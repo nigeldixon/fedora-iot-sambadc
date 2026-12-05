@@ -233,10 +233,9 @@ The `Build container image` workflow runs on every push to `main`, on a daily
 schedule at 12:30 UTC, and on pull requests (build-only). On `main` it pushes
 `ghcr.io/nigeldixon/fedora-iot-sambadc` with the `latest` and date/SHA tags.
 
-After the first successful push, set the new GHCR package to **public** in the
-package settings (or authenticate `bootc`/`podman` before pulling). A new
-container package is private by default, and the Pi cannot pull it anonymously
-until it is public.
+If the new GHCR package is private, set it to **public** in the package
+settings (or authenticate `bootc`/`podman` before pulling). The Pi cannot pull
+a private package anonymously.
 
 This image and `fedora-iot-base` both build on daily schedules. There is no
 cross-repository ordering, so this image may trail a new base by a day or two;
