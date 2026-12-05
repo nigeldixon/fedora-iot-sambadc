@@ -64,6 +64,7 @@ sudo hostnamectl hostname dc1.example.lan
 cat /etc/resolv.conf
 
 # The image ships no smb.conf, so provisioning can generate a fresh one.
+# You will be prompted for the domain Administrator password.
 # Then provision the domain:
 sudo samba-tool domain provision \
   --use-rfc2307 \
